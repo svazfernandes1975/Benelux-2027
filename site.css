@@ -23,7 +23,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balanc
 .wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
 /* faixa superior */
 .top{background:var(--band);color:var(--band-ink)}
-.top .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.top .in{max-width:none;margin:0;padding:10px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
 .brand{font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.01em;color:var(--band-ink);text-decoration:none}
 .ver{font-family:var(--f-mono);font-size:12px;border:1px solid rgba(246,236,220,.45);border-radius:var(--r);padding:2px 8px;color:var(--band-ink)}
 .tbtn{font:inherit;font-size:13px;background:transparent;color:var(--band-ink);border:1px solid rgba(246,236,220,.45);border-radius:var(--r);padding:4px 10px;cursor:pointer}
