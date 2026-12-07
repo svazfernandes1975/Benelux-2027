@@ -16,13 +16,19 @@ function curSym(c){return c==='EUR'?'€':c==='USD'?'US$':c==='BRL'?'R$':c}
 function curOpts(sel){return curList().map(function(c){return '<option'+(c===sel?' selected':'')+'>'+c+'</option>'}).join('')}
 
 /* ---------- padrões ---------- */
-var DEFB=[['hosp','Hospedagem',0,'EUR','trip',1],['cafe','Café da manhã',150,'EUR','trip',1],['almoco','Almoço',450,'EUR','trip',1],['jantar','Jantar',700,'EUR','trip',1],['transp','Transporte (trens e local)',250,'EUR','trip',1],['ingr','Ingressos e passeios',0,'EUR','trip',1],['extras','Extras',0,'EUR','trip',1],['compras','Compras',0,'EUR','trip',1],['outros','Outros',0,'EUR','trip',1]];
+var DEFB=[['pass','Passagem',0,'BRL','pre',0],['alim','Alimentação',0,'EUR','trip',1],['hosp','Hospedagem',0,'EUR','trip',1],['transp','Transporte',0,'EUR','trip',1],['ingr','Passeios e Ingressos',0,'EUR','trip',1],['extras','Extras',0,'EUR','trip',1],['compras','Compras',0,'EUR','trip',1]];
 function defCats(){return DEFB.map(function(x){return{id:x[0],name:x[1]}})}
 function defLines(){
   var L=[];
   DEFB.forEach(function(x){
     if(x[0]==='hosp'){
       [['Bruxelas 3 a 4/10 · Motel One (estimativa, não reservado)',100],['Luxemburgo 4 a 7/10 · Hôtel JJ32 (estimativa, não reservado)',470],['Bruges 7 a 9/10 · B&B Heart of Bruges (estimativa, não reservado)',288],['Bruxelas 9 a 12/10 · OPO Hotel, Suíte Executiva (reservado; cancelamento grátis até 05/10; pagar em outubro)',567]].forEach(function(h,i){L.push({id:'l_hosp'+i,cat:'hosp',label:h[0],qty:1,unit:h[1],val:h[1],cur:'EUR',when:'trip',bal:true})});return}
+    if(x[0]==='alim'){
+      [['Café da manhã (estimativa)',150],['Almoço (estimativa)',450],['Jantar (estimativa)',700]].forEach(function(f,i){L.push({id:'l_alim'+i,cat:'alim',label:f[0],qty:1,unit:f[1],val:f[1],cur:'EUR',when:'trip',bal:true})});return}
+    if(x[0]==='transp'){
+      L.push({id:'l_transp0',cat:'transp',label:'Trens e transporte local (estimativa)',qty:1,unit:250,val:250,cur:'EUR',when:'trip',bal:true});return}
+    if(x[0]==='pass'){
+      L.push({id:'l_pass0',cat:'pass',label:'Taxas da passagem LATAM (milhas; valor a confirmar)',qty:1,unit:0,val:0,cur:'BRL',when:'pre',bal:false});return}
     if(x[0]==='ingr'){
       [['Plantin-Moretus',12],['Casemates du Bock',11],['Castelo de Vianden',13],['Gravensteen (Gante)',15],['Belfort de Gante',13],['Atomium (opcional, a confirmar)',17],['Teleférico de Vianden (opcional, a confirmar)',9.5],['Belfort de Bruges (opcional, a confirmar)',15],['Barco em Bruges (opcional, a confirmar)',13.5],['Catedral de Antuérpia (opcional, a confirmar)',8]].forEach(function(t,i){L.push({id:'l_ingr'+i,cat:'ingr',label:t[0],qty:2,unit:t[1],val:t[1]*2,cur:'EUR',when:'trip',bal:true})});return}
     L.push({id:'l_'+x[0],cat:x[0],label:'',qty:1,unit:x[2],val:x[2],cur:'EUR',when:x[4],bal:!!x[5]})});
@@ -47,7 +53,7 @@ function defaults(){return{
   cats:defCats(),budget:defLines(),
   countries:defCountries(),route:defRoute(),
   entries:[],mc:[],
-  last:{method:'cash',cat:'almoco',cur:'EUR'}
+  last:{method:'cash',cat:'alim',cur:'EUR'}
 }}
 var MIGCHG=false;
 function migrate(o){
@@ -116,7 +122,7 @@ function fixOrphans(){
       S.methods.push({id:id,name:nm,cur:cur,dcur:cur,init:0,cnt:false});have[id]=1;ch=true;made.push(nm)})});
   if(ch){try{toast('Recriei o meio de pagamento que sumiu da lista: '+made.join(', ')+'. Confira o nome e o saldo em Meios.')}catch(e){}}
   return ch}
-function applyCfg(c){Object.keys(c).forEach(function(k){S[k]=c[k]});if(!c.mig)delete S.mig;migrate(S);if(fixOrphans())MIGCHG=true;if(!S.last)S.last={method:'cash',cat:'almoco',cur:'EUR'}}
+function applyCfg(c){Object.keys(c).forEach(function(k){S[k]=c[k]});if(!c.mig)delete S.mig;migrate(S);if(fixOrphans())MIGCHG=true;if(!S.last)S.last={method:'cash',cat:'alim',cur:'EUR'}}
 function setBaseline(entList){SYNC.pushed={};entList.forEach(function(e){SYNC.pushed[e.id]=JSON.stringify(e)})}
 function pushDiff(){
   if(!SYNC.on||!SYNC.ready||!window.FB)return;
@@ -340,7 +346,7 @@ var CI={bed:'<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>',coffee:'
  plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/>',
  spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9ZM19 3v4M21 5h-4"/>',shield:'<path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.200-2.700a1.200 1.200 0 0 1 1.600 0C14.500 3.800 17 5 19 5a1 1 0 0 1 1 1Z"/>',
  dots:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',tag:'<path d="M12.600 2.600A2 2 0 0 0 11.200 2H4a2 2 0 0 0-2 2v7.200a2 2 0 0 0 .6 1.400l8.700 8.700a2.400 2.400 0 0 0 3.400 0l6.600-6.600a2.400 2.400 0 0 0 0-3.400Z"/><circle cx="7.500" cy="7.500" r=".5"/>'};
-var CIMAP={hosp:'bed',cafe:'coffee',almoco:'food',jantar:'food',comb:'fuel',pedagio:'road',estac:'park',transp:'bus',ingr:'ticket',extras:'spark',compras:'bag',outros:'dots',taxas:'receipt',carro:'car',voo:'plane'};
+var CIMAP={pass:'plane',alim:'food',hosp:'bed',cafe:'coffee',almoco:'food',jantar:'food',comb:'fuel',pedagio:'road',estac:'park',transp:'bus',ingr:'ticket',extras:'spark',compras:'bag',outros:'dots',taxas:'receipt',carro:'car',voo:'plane'};
 var CIKW=[[/hosped|hotel|aloja|dorm|pousada|airbnb/,'bed'],[/caf[eé]|padaria|lanche/,'coffee'],[/almo|jant|restaur|aliment|comida|refei|bar\b|jantar|mercado|supermerc/,'food'],[/combust|gasol|etanol|abastec/,'fuel'],[/aluguel|locadora|carro|ve[ií]culo/,'car'],[/ped[aá]gio|estrada|vinheta/,'road'],[/estacion/,'park'],[/transp|uber|bolt|t[aá]xi|taxi|metr|[oô]nibus|trem|barco|ferry|balsa/,'bus'],[/ingress|passeio|museu|parque|tour|entrada|atra/,'ticket'],[/compra|souvenir|lembran|presente|roupa/,'bag'],[/taxa|imposto|tarifa|multa/,'receipt'],[/passag|voo|a[eé]reo|bagagem/,'plane'],[/seguro|saúde|saude|farm/,'shield'],[/extra|divers|lazer/,'spark'],[/outro/,'dots']];
 function ci(c){if(!c)return '';var k=CIMAP[c.id];if(!k){var n=(c.name||'').toLowerCase();for(var i=0;i<CIKW.length;i++)if(CIKW[i][0].test(n)){k=CIKW[i][1];break}}
   return '<span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+CI[k||'tag']+'</svg></span>'}
@@ -1162,7 +1168,7 @@ function verDraw(){
   el.innerHTML='<ul style="list-style:none;padding:0;margin:0">'+rows.map(function(r,i){var c=r.c||{};return '<li style="margin:8px 0;padding-top:8px;border-top:1px solid var(--line)"><span style="color:var(--ink)">'+esc(r.lab)+'</span><small class="hint" style="display:block">'+(c.budget||[]).length+' linhas · meios: '+esc(nmeios(c)||'—')+'</small><button type="button" class="btn sec sm" data-vr="'+i+'" style="margin-top:4px">Restaurar esta versão</button></li>'}).join('')+'</ul>';
   $$('[data-vr]',el).forEach(function(b){b.onclick=function(){var r=VER.rows[+b.dataset.vr];if(!r)return;
     if(!confirm('Restaurar esta versão do orçamento e dos meios de pagamento?\n\n'+r.lab+'\n\nOs lançamentos não mudam.'))return;
-    applyCfg(jclean(r.c));S.last=S.last||{method:'cash',cat:'almoco',cur:'EUR'};save();render();toast('Versão restaurada')}});
+    applyCfg(jclean(r.c));S.last=S.last||{method:'cash',cat:'alim',cur:'EUR'};save();render();toast('Versão restaurada')}});
 }
 function verLoad(){
   var el=$('#gx-ver');if(!el||!window.FB||!FB.cfgHist||!FB.user)return;
