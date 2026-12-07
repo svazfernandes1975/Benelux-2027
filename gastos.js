@@ -36,7 +36,7 @@ function defLines(){
 function defCountries(){return[{name:'Brasil',cur:'BRL'},{name:'Bélgica',cur:'EUR'},{name:'Luxemburgo',cur:'EUR'}]}
 function defRoute(){return[{from:'1900-01-01',c:'Brasil'},{from:'2027-10-03',c:'Bélgica'},{from:'2027-10-04',c:'Luxemburgo'},{from:'2027-10-07',c:'Bélgica'},{from:'2027-10-13',c:'Brasil'}]}
 function defaults(){return{
-  v:3,
+  v:3,mig:{bx3:1},
   rates:{usdBrl:5.28,eurBrl:6.0},
   extra:[],
   trip:{start:'2027-10-03',end:'2027-10-12'},
@@ -88,6 +88,32 @@ function migrate(o){
     if(ix>=0&&!o.budget.some(function(b){return b.id==='ing_lj'||b.id==='ing_bled'})){
       var m0=o.budget[ix],A=[['ing_lj','Castelo de Ljubljana + funicular',21],['ing_bled','Castelo de Bled',19]];
       o.budget.splice.apply(o.budget,[ix+1,0].concat(A.map(function(t){return{id:t[0],cat:m0.cat,label:t[1],qty:2,unit:t[2],val:t[2]*2,cur:'EUR',when:'pre',bal:!!m0.bal}})))}}
+  /* bx3: categorias do Benelux na ordem do portal dos Bálcãs (roda uma vez; mantém suas edições) */
+  if(!(o.mig&&o.mig.bx3)){(function(){
+    var cats=o.cats||[],bud=o.budget||[],ent=o.entries||[];
+    function hasC(id){return cats.some(function(c){return c.id===id})}
+    function setName(id,n){cats.forEach(function(c){if(c.id===id)c.name=n})}
+    var food={cafe:'Café da manhã',almoco:'Almoço',jantar:'Jantar'};
+    if(Object.keys(food).some(hasC)&&!hasC('alim'))cats.push({id:'alim',name:'Alimentação'});
+    Object.keys(food).forEach(function(k){if(!hasC(k))return;
+      bud.forEach(function(l){if(l.cat===k){l.cat='alim';if(!l.label)l.label=food[k]}});
+      ent.forEach(function(e){if(e.cat===k){e.cat='alim';if(!e.ln){var ln=bud.filter(function(l){return l.cat==='alim'&&l.label===food[k]})[0];if(ln)e.ln=ln.id}}});
+      if(o.last&&o.last.cat===k)o.last.cat='alim';
+      cats=cats.filter(function(c){return c.id!==k})});
+    if(hasC('outros')){
+      if(!hasC('extras'))cats.push({id:'extras',name:'Extras'});
+      bud.forEach(function(l){if(l.cat==='outros')l.cat='extras'});
+      ent.forEach(function(e){if(e.cat==='outros')e.cat='extras'});
+      if(o.last&&o.last.cat==='outros')o.last.cat='extras';
+      cats=cats.filter(function(c){return c.id!=='outros'})}
+    setName('transp','Transporte');setName('ingr','Passeios e Ingressos');
+    if(!hasC('pass')){cats.push({id:'pass',name:'Passagem'});bud.push({id:'l_pass0',cat:'pass',label:'Taxas da passagem LATAM (milhas; valor a confirmar)',qty:1,unit:0,val:0,cur:'BRL',when:'pre',bal:false})}
+    var ORD=['pass','alim','hosp','transp','ingr','extras','compras'];
+    function rk(id){var i=ORD.indexOf(id);return i<0?ORD.length:i}
+    cats=cats.map(function(c,i){return{c:c,i:i}}).sort(function(a,b){return rk(a.c.id)-rk(b.c.id)||a.i-b.i}).map(function(x){return x.c});
+    var pos={};cats.forEach(function(c,i){pos[c.id]=i});
+    bud=bud.map(function(l,i){return{l:l,i:i}}).sort(function(a,b){return (pos[a.l.cat]||0)-(pos[b.l.cat]||0)||a.i-b.i}).map(function(x){return x.l});
+    o.cats=cats;o.budget=bud;o.mig=o.mig||{};o.mig.bx3=1;MIGCHG=true})()}
   return o}
 function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&(o.v===1||o.v===2||o.v===3))return migrate(o)}}catch(e){}return defaults()}
 var S=load();
