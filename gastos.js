@@ -22,7 +22,7 @@ function defLines(){
   var L=[];
   DEFB.forEach(function(x){
     if(x[0]==='hosp'){
-      [['Bruxelas 3 a 4/10 · Motel One (estimativa, não reservado)',100],['Luxemburgo 4 a 7/10 · Hôtel JJ32 (estimativa, não reservado)',470],['Bruges 7 a 9/10 · B&B Heart of Bruges (estimativa, não reservado)',288],['Bruxelas 9 a 12/10 · Novotel Centre (estimativa, não reservado)',522]].forEach(function(h,i){L.push({id:'l_hosp'+i,cat:'hosp',label:h[0],qty:1,unit:h[1],val:h[1],cur:'EUR',when:'trip',bal:true})});return}
+      [['Bruxelas 3 a 4/10 · Motel One (estimativa, não reservado)',100],['Luxemburgo 4 a 7/10 · Hôtel JJ32 (estimativa, não reservado)',470],['Bruges 7 a 9/10 · B&B Heart of Bruges (estimativa, não reservado)',288],['Bruxelas 9 a 12/10 · OPO Hotel, Suíte Executiva (reservado; cancelamento grátis; pagar em outubro)',567]].forEach(function(h,i){L.push({id:'l_hosp'+i,cat:'hosp',label:h[0],qty:1,unit:h[1],val:h[1],cur:'EUR',when:'trip',bal:true})});return}
     if(x[0]==='ingr'){
       [['Plantin-Moretus',12],['Casemates du Bock',11],['Castelo de Vianden',13],['Gravensteen (Gante)',15],['Belfort de Gante',13],['Atomium (opcional, a confirmar)',17],['Teleférico de Vianden (opcional, a confirmar)',9.5],['Belfort de Bruges (opcional, a confirmar)',15],['Barco em Bruges (opcional, a confirmar)',13.5],['Catedral de Antuérpia (opcional, a confirmar)',8]].forEach(function(t,i){L.push({id:'l_ingr'+i,cat:'ingr',label:t[0],qty:2,unit:t[1],val:t[1]*2,cur:'EUR',when:'trip',bal:true})});return}
     L.push({id:'l_'+x[0],cat:x[0],label:'',qty:1,unit:x[2],val:x[2],cur:'EUR',when:x[4],bal:!!x[5]})});
@@ -1078,7 +1078,7 @@ function xpBind(){$$('[data-xp]',$('#v-orc')).forEach(function(b){b.onclick=func
 
 /* ---- v210: Conferência automática + Versões salvas ---- */
 var REF=[];
-var REFSUM={hosp:1380,ingrPre:0,ingrTrip:128};
+var REFSUM={hosp:1425,ingrPre:0,ingrTrip:128};
 function fmE(v){return ms(v)}
 function chkRun(){
   var R=[];function add(lv,t,d){R.push({lv:lv,t:t,d:d||''})}
