@@ -1,0 +1,180 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#9A3A1E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><title>SOS · Bélgica e Luxemburgo 2027</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="site.css?v=1"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+:root{
+ /* layout: faixa de pílulas fixa no topo, linha do tempo vertical por dia, mapa esquemático do Adriático na capa */
+ --bg:#EDF2F3;--surface:#FFFFFF;--ink:#10252C;--muted:#52676D;--line:#D2DDDF;
+ --accent:#0B7285;--accent-ink:#FFFFFF;--sea:#CDE5EB;--land:#F6F8F4;--route:#0B7285;
+ --c-drive:#0B7285;--c-see:#4B5FA8;--c-eat:#A15A12;--c-tip:#2F7D4F;--c-warn:#B3341F;--c-stay:#6B5A8E;
+ --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--f-body:'Public Sans','Segoe UI',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0C1A1F;--surface:#132A31;--ink:#E6F1F2;--muted:#93AAB0;--line:#24424B;
+ --accent:#4FC3D4;--accent-ink:#06222A;--sea:#0F2F3A;--land:#183840;--route:#4FC3D4;
+ --c-drive:#4FC3D4;--c-see:#9DAEF0;--c-eat:#E5A25C;--c-tip:#6FCB98;--c-warn:#F08C79;--c-stay:#B9A6E0;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0C1A1F;--surface:#132A31;--ink:#E6F1F2;--muted:#93AAB0;--line:#24424B;
+ --accent:#4FC3D4;--accent-ink:#06222A;--sea:#0F2F3A;--land:#183840;--route:#4FC3D4;
+ --c-drive:#4FC3D4;--c-see:#9DAEF0;--c-eat:#E5A25C;--c-tip:#6FCB98;--c-warn:#F08C79;--c-stay:#B9A6E0;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+nav.pills{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+nav.pills a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 14px;font-size:14px;white-space:nowrap}
+nav.pills a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0}
+.hero{padding-block:32px 24px;display:grid;gap:12px}
+.hero h1{font-size:clamp(2.4rem,9vw,4.4rem);font-weight:800;letter-spacing:-.02em}
+.hero .lead{max-width:62ch;color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:4px}
+.stat b{display:block;font-family:var(--f-display);font-size:2rem;line-height:1;font-weight:800;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:2px 10px;color:var(--muted);background:var(--surface)}
+.cdown{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;display:grid;gap:8px}.cd-n{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:flex-end}.cd-n b{display:block;font-family:var(--f-display);font-size:clamp(2.6rem,12vw,4rem);line-height:1;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}.cd-n span{font-size:13px;color:var(--muted)}.cd-msg{font-family:var(--f-display);font-size:1.6rem;font-weight:700;color:var(--accent)}
+section.day{margin-top:36px}
+.day-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px;border-top:2px solid var(--ink);padding-top:12px}
+.day-h .date{font-family:var(--f-mono);font-size:13px;color:var(--accent);font-weight:600}
+.day-h h2{font-size:1.5rem;font-weight:700}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.time{font-family:var(--f-mono);font-size:14px;font-weight:600;padding-top:2px}
+.time.none{color:var(--muted)}
+.k{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.k-drive .k,.k-drive .time{color:var(--c-drive)}.k-see .k{color:var(--c-see)}.k-eat .k{color:var(--c-eat)}.k-tip .k{color:var(--c-tip)}.k-warn .k{color:var(--c-warn)}.k-stay .k{color:var(--c-stay)}
+.k-warn{border-left:4px solid var(--c-warn)}.k-tip{border-left:4px solid var(--c-tip)}.k-drive{border-left:4px solid var(--c-drive)}
+ol.tl h3{font-size:1.05rem;font-weight:700;margin-bottom:2px}
+ol.tl p{margin:0;color:var(--muted);font-size:15px}
+.gm{display:inline-block;margin-top:10px;font-size:14px;font-weight:600}
+.x{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:10px 0 0;font-size:14px}.x dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}.x dd{margin:0;overflow-wrap:anywhere}
+ul.bul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:70ch}ol.bul{margin:0;padding-left:22px;display:grid;gap:8px;max-width:70ch}.prose{max-width:70ch;margin:0 0 10px}
+a.tag{text-decoration:none;color:var(--accent)}
+.num td.n,.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.num td:first-child{white-space:nowrap}
+.tot td{font-weight:700;border-top:2px solid var(--ink)}
+table.wide{font-size:13px}table.wide th,table.wide td{padding:6px 8px}
+.foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
+.pn a{font-weight:600;text-decoration:none}
+table.opt{width:100%;border-collapse:collapse;font-size:15px}
+table.opt th,table.opt td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.opt th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+
+.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ac{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.ac.I{border-color:var(--c-warn);border-width:2px}
+.ac h3{font-size:1.1rem;margin:0}
+.bd{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:6px;width:max-content}
+.bd.I{background:var(--c-warn);color:#fff}.bd.V{background:var(--c-see);color:#fff}.bd.O{background:var(--line);color:var(--ink)}
+.st{font-size:18px;letter-spacing:2px;color:#D98A00}.st i{color:var(--line);font-style:normal}
+.ac .m{font-size:13px;color:var(--muted)}.ac p{margin:0;font-size:14px}
+.ac .lk{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gal a{text-decoration:none;color:inherit}
+/*rt*/.rt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;font-size:13px}.rt .st{font-size:15px}.rt .m{color:var(--muted)}.rt .lk{display:flex;gap:10px;font-weight:600}
+@media (max-width:480px){ol.tl li{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.bk{padding-block:14px 0}.bk.bk-end{margin-top:32px;padding-bottom:12px}.back{font:inherit;font-weight:600;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer}.back:hover{border-color:var(--accent);color:var(--accent)}[id]{scroll-margin-top:72px}
+
+.cl-now{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0 4px}
+.cl-n{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.cl-n b{font-family:var(--f-display);font-size:1.7rem;line-height:1;color:var(--accent)}
+.cl-n span{font-size:13px;color:var(--muted)}
+.cl-c{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cl-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.cl-h h3{font-size:1.25rem}.cl-h a{text-decoration:none}
+.cl-d{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.cl-s{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}
+.cl-s div{font-size:13px;color:var(--muted)}.cl-s b{display:block;font-family:var(--f-display);font-size:1.3rem;color:var(--ink);line-height:1.1}
+.cl-t{margin:0 0 10px;font-size:15px}
+.cl-w{overflow-x:auto}
+.cl-tb{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.cl-tb th,.cl-tb td{text-align:left;padding:6px 8px;border-top:1px solid var(--line);white-space:nowrap}
+.cl-tb th{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:0}
+.cl-g{display:inline-block;font:700 10px/1.4 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.cl-g.pv{border-color:var(--accent);color:var(--accent)}
+.cl-g.hs{border-color:var(--c-see);color:var(--c-see)}
+.cl-r{display:inline-block;min-width:44px}
+.cl-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.cl-st{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:14px;margin:8px 0 0}
+
+.dr-k{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c-warn);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15px}
+.dr-k b.t{display:block;font:700 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-warn);margin-bottom:4px}
+.dr-k.ok{border-left-color:var(--c-tip)}.dr-k.ok b.t{color:var(--c-tip)}
+.dr-k.in{border-left-color:var(--accent)}.dr-k.in b.t{color:var(--accent)}
+.dr-k p{margin:4px 0}
+.dr-w{overflow-x:auto;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.dr-tb{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.dr-tb th,.dr-tb td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid var(--line)}
+.dr-tb th{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:0;white-space:nowrap}
+.dr-tb td{font:400 14px/1.45 'Public Sans',sans-serif;letter-spacing:0;text-transform:none;color:var(--ink)}
+.dr-tb.dr-n{min-width:0}.dr-tb.dr-n td:first-child{white-space:normal}.dr-tb td:first-child{font-weight:600;white-space:nowrap}
+.dr-b{display:inline-block;font:700 10px/1.5 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:1px 8px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}
+.dr-b.no{color:var(--c-warn)}.dr-b.rs{color:var(--c-eat)}.dr-b.ok{color:var(--c-tip)}
+.dr-sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.dr-s{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px;justify-items:center;text-align:center;font-size:13px;color:var(--muted)}
+.dr-s svg{width:64px;height:64px}
+.dr-s b{color:var(--ink);font-size:13px}
+.dr-ch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.dr-ch a{font:600 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.dr-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.dr-ck{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.dr-ck li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.dr-ck input{margin-top:4px;flex:none}
+@media(max-width:640px){.dr-tb.st{min-width:0}.dr-tb.st thead{display:none}.dr-tb.st tr{display:block;padding:8px 10px;border-top:1px solid var(--line)}.dr-tb.st tr:first-child{border-top:0}.dr-tb.st td{display:block;border:0;padding:2px 0;white-space:normal}}
+h3.dr-h{font-size:1.15rem;margin:18px 0 4px}
+
+.sos-big{display:grid;gap:10px;margin:8px 0 4px}
+.sos-call{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:12px;min-height:64px;border-radius:14px;background:var(--c-warn);color:#fff;font:700 28px var(--f-display);text-decoration:none;letter-spacing:.02em}
+.sos-call small{font:500 13px var(--f-body);opacity:.92}
+.sos-tel{display:inline-block;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent);font:700 14px var(--f-mono);text-decoration:none;white-space:nowrap}
+.sos-tb{width:100%;border-collapse:collapse;font-size:14px}
+.sos-tb th,.sos-tb td{text-align:left;vertical-align:top;padding:8px 6px;border-top:1px solid var(--line)}
+.sos-tb th{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:0}
+.sos-tb td:first-child{font-weight:700}
+.sos-my{display:grid;gap:10px}
+.sos-my label{display:grid;gap:4px;font:600 13px var(--f-body);color:var(--muted)}
+.sos-my textarea{resize:vertical;overflow:hidden}.sos-my input,.sos-my textarea{font:400 16px var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
+.sos-ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sos-ph div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.sos-ph b{display:block;font:600 11px var(--f-mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.sos-embs{display:grid;gap:10px}.sos-emb{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}.sos-emb>b{display:block;font:700 1.05rem var(--f-display);color:var(--ink)}.sos-emb>small{display:block;color:var(--muted);margin:1px 0 6px}.sos-emb p{margin:4px 0;color:var(--ink)}.sos-emb a:not(.sos-tel){color:var(--accent);overflow-wrap:anywhere}
+.sos-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.sos-saved{font:600 12px var(--f-mono);color:var(--c-tip);min-height:16px}
+@media (max-width:420px){.sos-ph{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="site.css?v=2"></head><body><header class="top"><div class="in"><span class="l"><button class="hbg" id="hbg" type="button" aria-label="Abrir menu" aria-controls="sidemenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="index.html">Bélgica &amp; Luxemburgo 2027</a></span><span><button class="tbtn" id="tbtn" type="button">Tema: auto</button> <span class="ver">v1</span></span></div></header><nav class="pills" aria-label="Seções"><a href="index.html">Início</a><a href="bruxelas.html">Bruxelas</a><a href="luxemburgo.html">Luxemburgo</a><a href="bruges.html">Bruges</a><a href="gante.html">↳ Gante</a><a href="antuerpia.html">↳ Antuérpia</a></nav><main class="wrap"><div id="top"></div><header class="hero" style="padding-top:8px"><p class="date" style="margin:0">funciona sem internet</p><h1 style="margin:2px 0 6px">SOS</h1><p class="sub" style="margin:0">Toque no número para ligar. Os campos «Meus dados» ficam salvos só neste aparelho.</p></header>
+<section class="day" id="emerg"><div class="day-h"><span class="date">agora</span><h2>Emergência</h2></div>
+<div class="sos-big"><a class="sos-call" href="tel:112"><span>📞 112</span><small>polícia, ambulância e bombeiros (toda a Europa)</small></a></div>
+<p class="sos-note">O 112 funciona na Bélgica e em Luxemburgo, mesmo sem crédito e sem chip da operadora local.</p></section>
+<section class="day" id="paises"><div class="day-h"><span class="date">por país</span><h2>Telefones</h2></div>
+<table class="sos-tb"><thead><tr><th>País</th><th>Polícia</th><th>Ambulância</th></tr></thead><tbody>
+<tr><td>Bélgica</td><td><a class="sos-tel" href="tel:101">101</a></td><td><a class="sos-tel" href="tel:112">112</a></td></tr>
+<tr><td>Luxemburgo</td><td><a class="sos-tel" href="tel:113">113</a></td><td><a class="sos-tel" href="tel:112">112</a></td></tr></tbody></table>
+<p class="sos-note">Os números de polícia (101 e 113) vêm de conhecimento geral e não foram conferidos em fonte oficial; o 112 vale nos dois países.</p></section>
+<section class="day" id="saude"><div class="day-h"><span class="date">saúde</span><h2>Saúde</h2></div>
+<p class="sos-note" style="margin:0">Para emergência médica, ligue 112. Guarde o telefone do seguro viagem em «Meus dados»: os planos de saúde brasileiros não valem lá. Peça sempre o recibo e o relatório médico para pedir reembolso.</p></section>
+<section class="day" id="emb"><div class="day-h"><span class="date">brasileiros</span><h2>Embaixadas e consulados do Brasil</h2></div>
+<table class="sos-tb"><tbody>
+<tr><td><b>Bélgica</b><br>Bruxelas e Bruges</td><td>Embaixada do Brasil em Bruxelas<br>Boulevard Saint-Michel 27, 1040 Etterbeek<br><a class="sos-tel" href="tel:+3226402015">+32 2 640 20 15</a> · brasemb.bruxelas@itamaraty.gov.br</td></tr>
+<tr><td><b>Luxemburgo</b></td><td>Não verifiquei se há embaixada do Brasil no país. Consulte o Portal Consular do Itamaraty (gov.br/mre) e salve o contato do posto que atende Luxemburgo.</td></tr></tbody></table>
+<p class="sos-note">Endereço e telefone de Bruxelas vêm de diretórios de embaixadas, porque o site do Itamaraty bloqueia a leitura automática. Confira antes de viajar. Fora do expediente, o plantão consular está no Portal Consular.</p></section>
+<section class="day" id="frases"><div class="day-h"><span class="date">francês, para mostrar</span><h2>Frases úteis</h2></div>
+<table class="sos-tb"><thead><tr><th>Português</th><th>Francês</th></tr></thead><tbody>
+<tr><td>Socorro!</td><td>Au secours !</td></tr>
+<tr><td>Preciso de um médico</td><td>J'ai besoin d'un médecin</td></tr>
+<tr><td>Chame uma ambulância</td><td>Appelez une ambulance</td></tr>
+<tr><td>Chame a polícia</td><td>Appelez la police</td></tr>
+<tr><td>Falo pouco francês. Inglês?</td><td>Je parle peu français. Vous parlez anglais ?</td></tr></tbody></table>
+<p class="sos-note">Em Bruges, Gante e Antuérpia o idioma local é o holandês (flamengo); o inglês costuma funcionar nos pontos turísticos. Tradução simples, sem garantia de ser perfeita.</p></section>
+<section class="day" id="meus"><div class="day-h"><span class="date">preencha antes de ir</span><h2>Meus dados</h2></div>
+<p class="sos-note" style="margin:0 0 10px">Tudo que você digitar aqui fica salvo só neste celular. Cada celular tem o seu.</p>
+<div class="sos-my">
+<label>Seguro viagem: telefone e apólice<textarea id="m-seg" rows="3" autocomplete="off" placeholder="Central 24 h e número da apólice"></textarea></label>
+<label>Hotéis: endereço e telefone<textarea id="m-loc" rows="4" autocomplete="off" placeholder="Um por linha: Bruxelas, Luxemburgo, Bruges, Bruxelas"></textarea></label>
+<label>Contato de emergência no Brasil<textarea id="m-ctr" rows="2" autocomplete="off" placeholder="Nome e telefone"></textarea></label>
+</div><div class="sos-saved" id="m-ok" role="status"></div></section>
+<p class="foot" style="margin:18px 0 28px">Veja também <a href="seguranca.html">Segurança e documentos</a> e <a href="transporte.html">Transporte público</a>.</p><footer>Bélgica &amp; Luxemburgo 2027 · v1 · feito para Sergio e Andréa. Horários, preços e regras vêm de consultas feitas em dez/2026 e podem mudar até outubro de 2027; o que está marcado como «confirmar» ainda não foi verificado.</footer></main><script src="dias.js?v=2"></script><script src="sos.js?v=2"></script><script src="app.js?v=1"></script><script src="menu.js?v=1"></script></body></html>

@@ -1,0 +1,12 @@
+FIREBASE (login Google e sincronização entre os dois celulares): PREPARADO, MAS DESLIGADO
+
+Por padrão o site guarda tudo só no aparelho (localStorage). Para ligar a sincronização:
+1. Crie um projeto NOVO em console.firebase.google.com (não reaproveite o projeto balcas-2027).
+2. Ative Authentication > Google e Firestore (modo produção).
+3. Em Configurações do projeto > Seus apps > Web, copie a configuração e cole em fb.js no lugar dos COLE/SEU-PROJETO.
+4. Em Firestore > Regras, cole o conteúdo de firestore.rules (confira os dois e-mails autorizados).
+5. Em Authentication > Configurações > Domínios autorizados, adicione svazfernandes1975.github.io.
+6. Publique fb.js na raiz do site e adicione, em cada página, antes de </body>:
+   <script type="module" src="fb.js"></script>
+   (As páginas já tratam a ausência do login: sem fb.js funcionam em modo local.)
+Observação: o login Google não funciona dentro do artifact do Claude, só no GitHub Pages.

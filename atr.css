@@ -1,0 +1,61 @@
+/* v48: tabelas de atrações e passeios */
+.atr{min-width:780px}
+.atr th,.atr td{vertical-align:top}
+.atr td small{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.4}
+.atr td:nth-child(1){min-width:190px}
+.atr td:nth-child(2){white-space:nowrap}
+.atr .st{display:block;font-size:14px;letter-spacing:1px;margin-top:3px}
+.atr .bd{font-size:10px}
+.pg{font-weight:700;white-space:nowrap}
+.pg.free{color:var(--c-tip)}
+.pg.chk{color:var(--muted);font-weight:600}
+.cp{display:inline-block;font:700 11px/1.4 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.cp.antes{background:var(--accent);color:var(--accent-ink)}
+.cp.tanto{border:1px solid var(--accent);color:var(--accent)}
+.cp.hora{border:1px solid var(--line);color:var(--muted)}
+.cp.na{color:var(--muted)}
+.okv{display:block;color:var(--c-tip);font-size:11px;font-weight:600;margin-top:3px}
+.atr tfoot td{font-weight:700;border-top:2px solid var(--ink);background:color-mix(in srgb,var(--line) 22%,transparent)}
+.atr tbody tr:nth-child(even){background:color-mix(in srgb,var(--line) 22%,transparent)}
+.atr .pai{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 20px}
+.pst{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:2px;align-content:start}
+.pst b{font-family:var(--f-display);font-size:1.7rem;line-height:1.1;color:var(--accent)}
+.pst span{font-size:13px;color:var(--muted)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fl button{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+.fl button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.dtag{font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+@media print{nav.pills,.bk,.fl{display:none!important}}
+#pt,#po{min-width:1100px!important}
+#pt td:nth-child(3),#po td:nth-child(3){min-width:280px}
+#pt td:nth-child(5),#po td:nth-child(5){min-width:130px}
+#pt td.n,#po td.n{white-space:nowrap}
+
+/* v54: cartões dos imperdíveis alinhados */
+.gal{align-items:stretch}.gal>a{display:flex}.gal .ac{flex:1;align-content:start;grid-template-rows:auto minmax(2.5em,auto) auto auto}.gal .ac h3{display:flex;align-items:flex-start}.gal .ac .m{align-self:end}
+
+/* v55: cabeçalho congelado em Passeios pagos */
+.scroll.sv{max-height:min(75vh,680px);overflow:auto}#pt thead th,#po thead th{position:sticky;top:0;z-index:2;background:var(--surface);box-shadow:0 1px 0 var(--line)}
+
+/* v58: coluna Dia estreita */
+#pt th:first-child,#pt td:first-child,#po th:first-child,#po td:first-child{width:1%;white-space:nowrap;padding-right:6px}#pt td:first-child .dtag,#po td:first-child .dtag{font-size:11.5px}
+#pt th:nth-child(1),#pt td:nth-child(1),#po th:nth-child(1),#po td:nth-child(1){min-width:0}#pt th,#po th{text-align:left}#pt th:nth-child(6),#pt td.n,#po th:nth-child(6),#po td.n{text-align:right}
+
+/* v63: tabelas de compras */
+.cmp{min-width:700px}
+.cmp td:nth-child(2){white-space:normal;min-width:130px}
+.cmp td:nth-child(3){min-width:140px}
+.cmp td:nth-child(5){min-width:170px;color:var(--muted);font-size:14px}
+.brz{display:inline-block;font:700 11px/1.4 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:6px;white-space:nowrap;border:1px solid}
+.brz.ok{color:var(--c-tip)}.brz.cond{color:var(--c-eat)}.brz.no{color:var(--c-warn);border-width:2px}
+.cnote{font-size:13px;color:var(--muted);margin-top:10px}
+.walk{display:flex;gap:16px;align-items:center;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-left:6px solid var(--accent);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.walk .wk{flex:none;min-width:78px;text-align:center}.walk .wk b{display:block;font-family:var(--f-display);font-weight:800;font-size:1.75rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
+.walk .wk span{display:block;margin-top:3px;font:600 11px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.walk p{margin:0;font-size:14.5px;line-height:1.45}.walk small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+@media(max-width:520px){.walk{gap:12px;padding:12px}.walk .wk{min-width:64px}.walk .wk b{font-size:1.5rem}}
+
+/* v176: grupos Obrigatórios e Opcionais em Passeios pagos */
+.pgrp{font-family:var(--f-display);font-size:1.25rem;margin:26px 0 8px;line-height:1.25}.pgrp small{display:block;font-family:var(--f-body);font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.scroll.sv.sv0{max-height:none}.pgsum{margin:8px 0 0;padding:10px 12px;font-size:14px;font-weight:600;border-top:2px solid var(--ink);background:color-mix(in srgb,var(--line) 22%,transparent)}

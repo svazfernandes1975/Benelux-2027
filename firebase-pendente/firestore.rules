@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Só as duas contas Google autorizadas leem e escrevem os dados da viagem.
+    match /trips/benelux2027/{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'svazfernandes@gmail.com',
+          'andreabalieio@gmail.com'
+        ];
+    }
+    // Todo o resto fica bloqueado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
