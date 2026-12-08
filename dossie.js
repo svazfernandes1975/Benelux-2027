@@ -74,7 +74,7 @@ function build(lang){
  o+='<p class="note">'+L('Brussels is both the point of entry and the point of departure from the Schengen area; both flights are direct.','Bruxelas é o ponto de entrada e de saída do espaço Schengen; os dois voos são diretos.')+'</p>';
  /* 4 */
  o+='<h2>4. '+L('Accommodation (to be booked, free cancellation)','Hospedagem (a reservar, com cancelamento grátis)')+'</h2><table border="1" cellspacing="0" cellpadding="4"><tr><th>'+L('Dates','Datas')+'</th><th>'+L('City','Cidade')+'</th><th>'+L('Hotel and address','Hotel e endereço')+'</th></tr>';
- [['3–4 Oct','03–04/10','Brussels'],['4–7 Oct','04–07/10','Luxembourg City'],['7–9 Oct','07–09/10','Bruges'],['9–12 Oct','09–12/10','Brussels','OPO Hotel, 2 Rue de la Vierge Noire, 1000 Brussels']].forEach(function(r){o+='<tr><td>'+L(r[0],r[1])+'</td><td>'+esc(r[2])+'</td><td>'+(r[3]?esc(r[3]):'________________')+'</td></tr>'});
+ [['3–4 Oct','03–04/10','Brussels','Motel One Brussels, Rue Royale 120, 1000 Brussels'],['4–7 Oct','04–07/10','Luxembourg City'],['7–9 Oct','07–09/10','Bruges'],['9–12 Oct','09–12/10','Brussels','OPO Hotel, 2 Rue de la Vierge Noire, 1000 Brussels']].forEach(function(r){o+='<tr><td>'+L(r[0],r[1])+'</td><td>'+esc(r[2])+'</td><td>'+(r[3]?esc(r[3]):'________________')+'</td></tr>'});
  o+='</table>';
  /* 5 */
  o+='<h2>5. '+L('Route','Roteiro')+'</h2><ul>';

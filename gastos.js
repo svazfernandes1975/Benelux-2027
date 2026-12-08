@@ -22,7 +22,7 @@ function defLines(){
   var L=[];
   DEFB.forEach(function(x){
     if(x[0]==='hosp'){
-      [['Bruxelas 3 a 4/10 · Motel One (estimativa, não reservado)',100],['Luxemburgo 4 a 7/10 · Hôtel JJ32 (estimativa, não reservado)',470],['Bruges 7 a 9/10 · B&B Heart of Bruges (estimativa, não reservado)',288],['Bruxelas 9 a 12/10 · OPO Hotel, Suíte Executiva (reservado; cancelamento grátis até 05/10; pagar em outubro)',567]].forEach(function(h,i){L.push({id:'l_hosp'+i,cat:'hosp',label:h[0],qty:1,unit:h[1],val:h[1],cur:'EUR',when:'trip',bal:true})});return}
+      [['Bruxelas 3 a 4/10 · Motel One, com café (reservado; cancelamento grátis até 03/10)',153.4],['Luxemburgo 4 a 7/10 · Hôtel JJ32 (estimativa, não reservado)',470],['Bruges 7 a 9/10 · B&B Heart of Bruges (estimativa, não reservado)',288],['Bruxelas 9 a 12/10 · OPO Hotel, Suíte Executiva (reservado; cancelamento grátis até 05/10; pagar em outubro)',567]].forEach(function(h,i){L.push({id:'l_hosp'+i,cat:'hosp',label:h[0],qty:1,unit:h[1],val:h[1],cur:'EUR',when:'trip',bal:true})});return}
     if(x[0]==='alim'){
       [['Café da manhã (estimativa)',150],['Almoço (estimativa)',450],['Jantar (estimativa)',700]].forEach(function(f,i){L.push({id:'l_alim'+i,cat:'alim',label:f[0],qty:1,unit:f[1],val:f[1],cur:'EUR',when:'trip',bal:true})});return}
     if(x[0]==='transp'){
@@ -36,7 +36,7 @@ function defLines(){
 function defCountries(){return[{name:'Brasil',cur:'BRL'},{name:'Bélgica',cur:'EUR'},{name:'Luxemburgo',cur:'EUR'}]}
 function defRoute(){return[{from:'1900-01-01',c:'Brasil'},{from:'2027-10-03',c:'Bélgica'},{from:'2027-10-04',c:'Luxemburgo'},{from:'2027-10-07',c:'Bélgica'},{from:'2027-10-13',c:'Brasil'}]}
 function defaults(){return{
-  v:3,mig:{bx3:1,bx4:1},
+  v:3,mig:{bx3:1,bx4:1,bx5:1},
   rates:{usdBrl:5.28,eurBrl:6.0},
   extra:[],
   trip:{start:'2027-10-03',end:'2027-10-12'},
@@ -130,6 +130,11 @@ function migrate(o){
       cats=cats.filter(function(c){return !drop[c.id]});
       o.cats=cats;o.budget=bud;MIGCHG=true}
     o.mig=o.mig||{};o.mig.bx4=1})()}
+  /* bx5: hotel de 3/10 reservado (só mexe se você não editou a linha) */
+  if(!(o.mig&&o.mig.bx5)){(function(){
+    (o.budget||[]).forEach(function(l){if(l.id==='l_hosp0'&&/Motel One \(estimativa/.test(l.label||'')&&+l.unit===100){
+      l.label='Bruxelas 3 a 4/10 · Motel One, com café (reservado; cancelamento grátis até 03/10)';l.unit=153.4;l.val=153.4;MIGCHG=true}});
+    o.mig=o.mig||{};o.mig.bx5=1})()}
   return o}
 function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&(o.v===1||o.v===2||o.v===3))return migrate(o)}}catch(e){}return defaults()}
 var S=load();
