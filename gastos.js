@@ -36,7 +36,7 @@ function defLines(){
 function defCountries(){return[{name:'Brasil',cur:'BRL'},{name:'Bélgica',cur:'EUR'},{name:'Luxemburgo',cur:'EUR'}]}
 function defRoute(){return[{from:'1900-01-01',c:'Brasil'},{from:'2027-10-03',c:'Bélgica'},{from:'2027-10-04',c:'Luxemburgo'},{from:'2027-10-07',c:'Bélgica'},{from:'2027-10-13',c:'Brasil'}]}
 function defaults(){return{
-  v:3,mig:{bx3:1},
+  v:3,mig:{bx3:1,bx4:1},
   rates:{usdBrl:5.28,eurBrl:6.0},
   extra:[],
   trip:{start:'2027-10-03',end:'2027-10-12'},
@@ -107,13 +107,29 @@ function migrate(o){
       if(o.last&&o.last.cat==='outros')o.last.cat='extras';
       cats=cats.filter(function(c){return c.id!=='outros'})}
     setName('transp','Transporte');setName('ingr','Passeios e Ingressos');
-    if(!hasC('pass')){cats.push({id:'pass',name:'Passagem'});bud.push({id:'l_pass0',cat:'pass',label:'Taxas da passagem LATAM (milhas; valor a confirmar)',qty:1,unit:0,val:0,cur:'BRL',when:'pre',bal:false})}
+    if(!hasC('pass')&&!cats.some(function(c){return /^passagens?$/i.test((c.name||'').trim())})){cats.push({id:'pass',name:'Passagem'});bud.push({id:'l_pass0',cat:'pass',label:'Taxas da passagem LATAM (milhas; valor a confirmar)',qty:1,unit:0,val:0,cur:'BRL',when:'pre',bal:false})}
     var ORD=['pass','alim','hosp','transp','ingr','extras','compras'];
     function rk(id){var i=ORD.indexOf(id);return i<0?ORD.length:i}
     cats=cats.map(function(c,i){return{c:c,i:i}}).sort(function(a,b){return rk(a.c.id)-rk(b.c.id)||a.i-b.i}).map(function(x){return x.c});
     var pos={};cats.forEach(function(c,i){pos[c.id]=i});
     bud=bud.map(function(l,i){return{l:l,i:i}}).sort(function(a,b){return (pos[a.l.cat]||0)-(pos[b.l.cat]||0)||a.i-b.i}).map(function(x){return x.l});
     o.cats=cats;o.budget=bud;o.mig=o.mig||{};o.mig.bx3=1;MIGCHG=true})()}
+  /* bx4: junta categorias duplicadas pelo nome (ex.: Passagem criada por você + a do portal) */
+  if(!(o.mig&&o.mig.bx4)){(function(){
+    var cats=o.cats||[],bud=o.budget||[],ent=o.entries||[],seen={},drop={},ch=false;
+    function nk(n){return (n||'').trim().toLowerCase().replace(/s$/,'')}
+    cats.forEach(function(c){var k=nk(c.name);if(!k)return;
+      if(seen[k]){drop[c.id]=seen[k];ch=true}else seen[k]=c.id});
+    if(ch){
+      Object.keys(drop).forEach(function(id){
+        var to=drop[id];
+        bud=bud.filter(function(l){return !(l.cat===id&&l.id==='l_pass0'&&!(+l.val))});
+        bud.forEach(function(l){if(l.cat===id)l.cat=to});
+        ent.forEach(function(e){if(e.cat===id)e.cat=to});
+        if(o.last&&o.last.cat===id)o.last.cat=to});
+      cats=cats.filter(function(c){return !drop[c.id]});
+      o.cats=cats;o.budget=bud;MIGCHG=true}
+    o.mig=o.mig||{};o.mig.bx4=1})()}
   return o}
 function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&(o.v===1||o.v===2||o.v===3))return migrate(o)}}catch(e){}return defaults()}
 var S=load();
