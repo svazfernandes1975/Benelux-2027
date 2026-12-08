@@ -36,7 +36,7 @@ function defLines(){
 function defCountries(){return[{name:'Brasil',cur:'BRL'},{name:'Bélgica',cur:'EUR'},{name:'Luxemburgo',cur:'EUR'}]}
 function defRoute(){return[{from:'1900-01-01',c:'Brasil'},{from:'2027-10-03',c:'Bélgica'},{from:'2027-10-04',c:'Luxemburgo'},{from:'2027-10-07',c:'Bélgica'},{from:'2027-10-13',c:'Brasil'}]}
 function defaults(){return{
-  v:3,mig:{bx3:1,bx4:1,bx5:1},
+  v:3,mig:{bx3:1,bx4:1,bx5:1,bx6:1},
   rates:{usdBrl:5.28,eurBrl:6.0},
   extra:[],
   trip:{start:'2027-10-03',end:'2027-10-12'},
@@ -135,6 +135,17 @@ function migrate(o){
     (o.budget||[]).forEach(function(l){if(l.id==='l_hosp0'&&/Motel One \(estimativa/.test(l.label||'')&&+l.unit===100){
       l.label='Bruxelas 3 a 4/10 · Motel One, com café (reservado; cancelamento grátis até 03/10)';l.unit=153.4;l.val=153.4;MIGCHG=true}});
     o.mig=o.mig||{};o.mig.bx5=1})()}
+  /* bx6: ordem padrão por nome (Passagem, Alimentação, Hospedagem, Transporte, Passeios e Ingressos, Extras, Compras); depois a ordem é sua (setas) */
+  if(!(o.mig&&o.mig.bx6)){(function(){
+    var N=['passagem','alimentacao','hospedagem','transporte','passeios e ingressos','extras','compras'];
+    function nn(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim().replace(/^passagens$/,'passagem')}
+    function rk(c){var i=N.indexOf(nn(c.name));return i<0?N.length:i}
+    var cs=(o.cats||[]).map(function(c,i){return{c:c,i:i}});
+    var before=cs.map(function(x){return x.c.id}).join();
+    cs.sort(function(a,b){return rk(a.c)-rk(b.c)||a.i-b.i});
+    o.cats=cs.map(function(x){return x.c});
+    if(o.cats.map(function(c){return c.id}).join()!==before)MIGCHG=true;
+    o.mig=o.mig||{};o.mig.bx6=1})()}
   return o}
 function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&(o.v===1||o.v===2||o.v===3))return migrate(o)}}catch(e){}return defaults()}
 var S=load();
@@ -1326,6 +1337,7 @@ function rOrc(){
    '<div class="sp"><span>Depois da viagem</span><b>'+money(po)+'</b><small>'+brl(po)+' · após o retorno</small></div></div>'+
    '<p class="gs">Total: <b>'+both(br+out+tr+po)+'</b>. Cada categoria pode ter várias linhas, com valor, moeda e momento próprios. Assim a hospedagem, por exemplo, pode ter hotéis pagos antes e outros pagos na viagem.</p></div>';
   h+='<div class="card"><h3>+ Nova categoria</h3><p class="hint">Vira uma opção na hora de lançar. Os valores abaixo viram a primeira linha da categoria; depois você pode adicionar mais linhas, e o total será a soma delas.</p><div class="brow"><label class="f nm">Nome<input type="text" id="b-name" placeholder="Ex.: Souvenirs"></label><label class="f">Quantidade<input type="text" inputmode="decimal" id="b-qty" value="1"></label><label class="f">Valor unitário<input type="text" inputmode="decimal" id="b-unit" placeholder="0,00"></label><label class="f">Moeda<select id="b-cur">'+curOpts('EUR')+'</select></label><label class="f">Quando paga<select id="b-when">'+whenOpts('trip')+'</select></label><button type="button" class="btn sm" id="b-add">Salvar categoria</button></div></div>';
+  h+='<div class="card"><h3>Ordem das categorias</h3><p class="hint">Define a ordem na tabela, na edição e nas opções de lançar. Toque nas setas para mover.</p>'+S.cats.map(function(c,i){return '<div class="acts" style="margin:4px 0;align-items:center"><span style="flex:1">'+(i+1)+'. '+esc(c.name)+'</span><button type="button" class="btn sec sm" data-mv="'+c.id+'" data-d="-1"'+(i===0?' disabled':'')+' aria-label="Subir '+esc(c.name)+'">↑</button><button type="button" class="btn sec sm" data-mv="'+c.id+'" data-d="1"'+(i===S.cats.length-1?' disabled':'')+' aria-label="Descer '+esc(c.name)+'">↓</button></div>'}).join('')+'</div>';
   h+='<div class="acts" style="margin:4px 0 8px"><button type="button" class="btn sec sm" id="o-exp">Expandir tudo</button><button type="button" class="btn sec sm" id="o-col">Recolher tudo</button></div>';
   S.cats.forEach(function(c){
     var ls=S.budget.filter(function(l){return l.cat===c.id}),pre=0,tri=0,pos=0;
@@ -1358,6 +1370,8 @@ function rOrc(){
   $$('[data-rmc]').forEach(function(b){b.onclick=function(){var c=bById(b.dataset.rmc);
     if(S.entries.some(function(e){return e.cat===c.id})){alert('Há lançamentos nesta categoria. Apague-os antes.');return}
     if(confirm('Remover '+c.name+' e as linhas dela?')){S.cats=S.cats.filter(function(x){return x.id!==c.id});S.budget=S.budget.filter(function(l){return l.cat!==c.id});save();render()}}});
+  $$('[data-mv]').forEach(function(b){b.onclick=function(){var id=b.dataset.mv,d=+b.dataset.d,i=-1;S.cats.forEach(function(c,k){if(c.id===id)i=k});var j=i+d;if(i<0||j<0||j>=S.cats.length)return;
+    var t=S.cats[i];S.cats[i]=S.cats[j];S.cats[j]=t;var y=window.scrollY;save();render();setTimeout(function(){window.scrollTo(0,y)},0)}});
   $$('[data-addl]').forEach(function(b){b.onclick=function(){D.line=b.dataset.addl;render();var x=$('#dl-label');if(x)x.focus()}});
   if($('#dl-save')){$('#dl-cancel').onclick=function(){D.line=null;render()};
     $('#dl-save').onclick=function(){var q=num($('#dl-qty').value),v=num($('#dl-unit').value),w=$('#dl-when').value;if(!(q>=0))q=1;if(!isFinite(v)||v<0)v=0;
