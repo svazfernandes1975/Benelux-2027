@@ -22,7 +22,7 @@ function defLines(){
   var L=[];
   DEFB.forEach(function(x){
     if(x[0]==='hosp'){
-      [['Bruxelas 3 a 4/10 · Motel One, com café (reservado; cancelamento grátis até 03/10)',153.4],['Luxemburgo 4 a 7/10 · Maison Melu Gare, sem café (reservado; cancelamento grátis até 02/10)',630],['Bruges 7 a 9/10 · B&B Heart of Bruges (estimativa, não reservado)',288],['Bruxelas 9 a 12/10 · OPO Hotel, Suíte Executiva (reservado; cancelamento grátis até 05/10; pagar em outubro)',567]].forEach(function(h,i){L.push({id:'l_hosp'+i,cat:'hosp',label:h[0],qty:1,unit:h[1],val:h[1],cur:'EUR',when:'trip',bal:true})});return}
+      [['Bruxelas 3 a 4/10 · Motel One, com café (reservado; cancelamento grátis até 03/10)',153.4],['Luxemburgo 4 a 7/10 · Maison Melu Gare, sem café (reservado; cancelamento grátis até 02/10)',630],['Bruges 7 a 9/10 · B&B Heart of Bruges, com café (a reservar; cancelamento grátis antes de 06/10)',298],['Bruxelas 9 a 12/10 · OPO Hotel, Suíte Executiva (reservado; cancelamento grátis até 05/10; pagar em outubro)',567]].forEach(function(h,i){L.push({id:'l_hosp'+i,cat:'hosp',label:h[0],qty:1,unit:h[1],val:h[1],cur:'EUR',when:'trip',bal:true})});return}
     if(x[0]==='alim'){
       [['Café da manhã (estimativa)',150],['Almoço (estimativa)',450],['Jantar (estimativa)',700]].forEach(function(f,i){L.push({id:'l_alim'+i,cat:'alim',label:f[0],qty:1,unit:f[1],val:f[1],cur:'EUR',when:'trip',bal:true})});return}
     if(x[0]==='transp'){
