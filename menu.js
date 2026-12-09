@@ -6,7 +6,7 @@ var ITEMS=[
  ['','🔎 Buscar no site','busca.html'],
  ['','Hoje','hoje.html'],['','Diário de check-ins','diario.html'],['','Início','index.html'],
  ['Etapas','1 · Bruxelas','bruxelas.html'],['','2 · Luxemburgo','luxemburgo.html'],['','3 · Bruges','bruges.html'],['','↳ Gante','gante.html'],['','↳ Antuérpia','antuerpia.html'],
- ['Planejamento','Voos','voos.html'],['','Hospedagem','hospedagem.html'],['','Orçamento','orcamento.html'],['','Imperdíveis','imperdiveis.html'],['','Passeios pagos','passeios.html'],['','Compras e Tax Free','compras.html'],['','Clima','clima.html'],['','Controle de Gastos','gastos.html'],['','Costumes e Dicas','costumes.html'],['','Onde jantar','jantar.html'],['','Segurança e Documentos','seguranca.html'],['','Transporte público','transporte.html'],['','Pendências','pendencias.html'],['','Dossiê de imigração','dossie.html'],['','📖 Livro da viagem','livro.html'],['','Checklist de mala','mala.html'],
+ ['Planejamento','Voos','voos.html'],['','Hospedagem','hospedagem.html'],['','Imperdíveis','imperdiveis.html'],['','Passeios pagos','passeios.html'],['','Compras e Tax Free','compras.html'],['','Clima','clima.html'],['','Controle de Gastos','gastos.html'],['','Costumes e Dicas','costumes.html'],['','Onde jantar','jantar.html'],['','Segurança e Documentos','seguranca.html'],['','Transporte público','transporte.html'],['','Pendências','pendencias.html'],['','Dossiê de imigração','dossie.html'],['','📖 Livro da viagem','livro.html'],['','Checklist de mala','mala.html'],
  ['Emergência','🆘 SOS','sos.html']
 ];
 var here=location.pathname.split('/').pop()||'index.html';
