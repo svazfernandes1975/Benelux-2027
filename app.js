@@ -132,3 +132,22 @@
 
 /* offline: só no GitHub Pages (o sw.js é gerado por pwa/mk-sw.py) */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
+
+/* versão do site: ✓ quando o portal já está guardado para abrir sem internet; chip "↻ vN disponível" quando há versão nova */
+(function(){
+  var v=document.querySelector('.ver');if(!v||!('serviceWorker' in navigator)||!/github\.io$/.test(location.hostname))return;
+  var VER=v.textContent.trim();
+  var mark=function(){Promise.all([caches.open('benelux-'+VER).then(function(c){return c.keys()}),caches.open('benelux-sdk').then(function(c){return c.keys()})]).then(function(a){
+    if(v.dataset.upd)return;
+    if(a[0].length>20&&(a[1].length>=3||!document.querySelector('script[src*="fb.js"]'))){v.textContent=VER+' ✓';v.title='Versão do site · pronto para abrir sem internet'}}).catch(function(){})};
+  addEventListener('load',function(){setTimeout(mark,2500);setTimeout(mark,9000)});
+  var upd=function(){var c=new AbortController(),t=setTimeout(function(){c.abort()},10000);
+    fetch('sw.js?x='+Date.now(),{cache:'no-store',signal:c.signal}).then(function(r){clearTimeout(t);return r.text()}).then(function(x){
+      var m=x.match(/const V='v(\d+)'/),cur=+VER.slice(1);if(!m||+m[1]<=cur)return;
+      v.dataset.upd='1';v.textContent='↻ v'+m[1]+' disponível';v.style.cursor='pointer';v.style.fontWeight='700';v.title='Toque para atualizar';
+      v.onclick=function(){v.textContent='Atualizando…';var p=[];
+        if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('benelux-v')===0}).map(function(k){return caches.delete(k)}))}));
+        p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
+        Promise.all(p).catch(function(){}).then(function(){location.reload()})}}).catch(function(){clearTimeout(t)})};
+  addEventListener('load',function(){setTimeout(upd,1500)});
+})();
