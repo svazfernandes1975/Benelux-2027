@@ -78,7 +78,7 @@ function build(lang){
  o+='</table>';
  /* 5 */
  o+='<h2>5. '+L('Route','Roteiro')+'</h2><ul>';
- o+='<li>'+L('3 Oct: Brussels. 4 Oct: train Brussels → Luxembourg City (inside Schengen); day trips to Vianden (5 Oct) and Echternach (6 Oct)','03/10: Bruxelas. 04/10: trem Bruxelas → Luxemburgo (dentro do Schengen); bate-voltas a Vianden (05/10) e Echternach (06/10)')+'</li>';
+ o+='<li>'+L('3 Oct: Brussels. 4 Oct: train Brussels → Luxembourg City (inside Schengen); a city day in Luxembourg (5 Oct; optional day trip to Vianden) and a day trip to Echternach (6 Oct)','03/10: Bruxelas. 04/10: trem Bruxelas → Luxemburgo (dentro do Schengen); um dia de cidade em Luxemburgo (05/10; bate-volta opcional a Vianden) e bate-volta a Echternach (06/10)')+'</li>';
  o+='<li>'+L('7 Oct: train Luxembourg → Brussels → Bruges; 9 Oct: direct train to Brussels; 11 Oct: day trip to Ghent','07/10: trem Luxemburgo → Bruxelas → Bruges; 09/10: trem direto a Bruxelas; 11/10: bate-volta a Gante')+'</li>';
  o+='<li>'+L('10 Oct: day trip to Antwerp. 12 Oct: train to Brussels Airport and flight home','10/10: bate-volta a Antuérpia. 12/10: trem ao aeroporto de Bruxelas e voo de volta')+'</li></ul>';
  /* 6 */

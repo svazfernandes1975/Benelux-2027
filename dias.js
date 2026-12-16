@@ -9,7 +9,7 @@ function D(d,w,cid,loc,km,a,r,h){return {d:d,w:w,cid:cid,loc:loc,km:km,h:h||'',c
 var L=[
 D("03/10","Dom","bruxelas","Chegada e centro histórico",0,[3, 3, 3, 0, 2, 2, 1, 4],"Voo noturno, pouso às 10h50 e passeio leve: Grand-Place, galerias e jantar cedo.","0h20"),
 D("04/10","Seg","luxemburgo","Bruxelas → Luxemburgo",0,[3, 3, 2, 1, 3, 2, 4, 3],"Trem de cerca de 3 h, chegada perto do meio-dia, Ville Haute e Corniche à tarde; as Casemates são opcionais.","3h15"),
-D("05/10","Ter","luxemburgo","Vianden",0,[4, 4, 2, 4, 4, 4, 3, 4],"Trem e ônibus gratuitos até Vianden; castelo e teleférico opcionais e volta à noite.","2h30"),
+D("05/10","Ter","luxemburgo","Cidade, Kirchberg e museus",0,[4, 3, 2, 3, 3, 3, 1, 3],"Dia na capital, de bonde e elevador: Place de la Constitution, Kirchberg e Mudam. Vianden fica como alternativa para um dia mais puxado.",""),
 D("06/10","Qua","luxemburgo","Echternach e Mullerthal",0,[3, 3, 2, 5, 3, 4, 3, 4],"Ônibus de 1 h até Echternach, basílica e uma trilha curta de arenito; volta no fim da tarde.","2h00"),
 D("07/10","Qui","luxemburgo","Luxemburgo → Bruges",0,[1, 1, 2, 1, 2, 2, 5, 3],"Dia de trem (cerca de 4h30 com baldeação em Bruxelas) e só um passeio leve em Bruges à tarde.","4h30"),
 D("08/10","Sex","bruges","Bruges",0,[4, 4, 3, 2, 3, 3, 0, 3],"Dia inteiro na cidade: igreja de Nossa Senhora, canais e Minnewater; a Belfort é opcional.",""),
@@ -23,7 +23,7 @@ var BY={};L.forEach(function(x,i){x.n=i+1;BY[x.d]=x;
  x.lv=x.m<1.5?1:x.m<2.5?2:x.m<3.25?3:x.m<4?4:5;
  x.lb=['','Leve','Tranquilo','Moderado','Intenso','Puxado'][x.lv]});
 function f1(n){return n.toFixed(1).replace('.',',')}
-var WK={"03/10": [3.5], "04/10": [3], "05/10": [4, "≈ 3 a 5 km", "3–5"], "06/10": [7, "≈ 4 a 10 km, conforme a trilha", "4–10"], "07/10": [3], "08/10": [7, "≈ 6 a 8 km", "6–8"], "09/10": [5, "≈ 4 a 6 km", "4–6"], "10/10": [7, "≈ 6 a 8 km", "6–8"], "11/10": [5, "≈ 4 a 6 km", "4–6"], "12/10": [0.5]};
+var WK={"03/10": [3.5], "04/10": [3], "05/10": [5, "≈ 4 a 6 km", "4–6"], "06/10": [7, "≈ 4 a 10 km, conforme a trilha", "4–10"], "07/10": [3], "08/10": [7, "≈ 6 a 8 km", "6–8"], "09/10": [5, "≈ 4 a 6 km", "4–6"], "10/10": [7, "≈ 6 a 8 km", "6–8"], "11/10": [5, "≈ 4 a 6 km", "4–6"], "12/10": [0.5]};
 function wkn(v){return f1(v).replace(/,0$/,'')}
 function wkc(x){var a=WK[x.d];if(!a)return '—';return a[2]||(a[0]<1?'<1':wkn(a[0]))}
 function wkl(x){var a=WK[x.d];if(!a)return '';return a[1]||(a[0]<1?'menos de 1 km':'≈ '+wkn(a[0])+' km')}
